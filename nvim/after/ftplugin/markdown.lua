@@ -83,35 +83,3 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
         end
     end
 })
-
--- Each "skippable" block type is described by:
---   starts(line)         -> true if this line opens the block
---   is_delimited         -> true: skip forward to a matching closer line
---                           false: skip forward while `starts` keeps matching
---                           (i.e. a "run" of similar lines, like a table)
---   ends(line)            -> only used when is_delimited; matches the closer
-local block_types = {
-    { -- $$ ... $$ math block (allow indentation, e.g. inside a list item)
-        starts = function(l) return l:match("^%s*%$%$%s*$") ~= nil end,
-        ends = function(l) return l:match("^%s*%$%$%s*$") ~= nil end,
-        is_delimited = true,
-    },
-    { -- ::: ... ::: pandoc fenced div (allow indentation)
-        starts       = function(l) return l:match("^%s*:::+") ~= nil end,
-        ends         = function(l) return l:match("^%s*:::+%s*$") ~= nil end,
-        is_delimited = true,
-    },
-    { -- ``` ... ``` fenced code block
-        starts = function(l) return l:match("^%s*```") ~= nil end,
-        ends = function(l) return l:match("^%s*```") ~= nil end,
-        is_delimited = true,
-    },
-    { -- table: a run of contiguous table-like lines, no distinct closer
-        starts = function(line)
-            return line:match("^%s*|") ~= nil
-                or (line:match("^%s*[-:| ]+$") ~= nil
-                    and line:match("[-|]") ~= nil)
-        end,
-        is_delimited = false,
-    },
-}
