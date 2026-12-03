@@ -24,16 +24,7 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
     end
     vis:command(
         "langmap "
-            .. "αβψδεφγηιξκλμνοπρστθωςχυζΑΒΨΔΕΦΓΗΙΞΚΛΜΝΟΠΡΣΤΘΩΣΧΥΖ "
-            .. "abcdefghijklmnoprstuvwxyzABCDEFGHIJKLMNOPRSTUVWXYZ "
+        .. "αβψδεφγηιξκλμνοπρστθωςχυζΑΒΨΔΕΦΓΗΙΞΚΛΜΝΟΠΡΣΤΘΩΣΧΥΖ "
+        .. "abcdefghijklmnoprstuvwxyzABCDEFGHIJKLMNOPRSTUVWXYZ "
     )
 end)
-
-local function cursor_redraw()
-    local cursor = "fore:0,back:15,keep_attribute"
-    if vis.mode == vis.modes.INSERT then
-        cursor = cursor .. ",reverse"
-    end
-    vis.ui:style_define(vis.ui.style_ids.CURSOR_PRIMARY, cursor)
-end
-vis.events.subscribe(vis.events.WIN_HIGHLIGHT, cursor_redraw)
