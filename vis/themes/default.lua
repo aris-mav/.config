@@ -21,7 +21,7 @@ l.STYLE_EOF = ""
 
 -- syntax styles
 l.STYLE_ATTRIBUTE = "fore:green"
-l.STYLE_COMMENT = "dim,italics"
+l.STYLE_COMMENT = "dim,fore:8,italics"
 l.STYLE_CONSTANT = "fore:cyan"
 l.STYLE_HEADING = "fore:magenta"
 l.STYLE_NUMBER = "fore:magenta"
