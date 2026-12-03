@@ -3,16 +3,10 @@ local set_formatter = function(value, toggle, _)
     return true
 end
 
-local get_formatter = function()
-    return vis.formatter
-end
-
 vis:option_register(
     "formatter",
     "string",
-    set_formatter,
-    get_formatter,
-    "Define the command used by the `=` operator."
+    set_formatter
 )
 
 vis:operator_new("=", function(file, range, pos)
