@@ -53,13 +53,16 @@ function! SlimeOperator(type) abort
     call setpos('.', s:pos)
 endfunction
 
-function! s:SetOpFunc() abort
+function! s:SetSlimeOperator() abort
     let s:pos = getcurpos()
     set operatorfunc=SlimeOperator
     return 'g@'
 endfunction
 
 " <SID> allows local (s:) function to be mapped
-nnoremap <expr> s <SID>SetOpFunc()
-xnoremap <expr> s <SID>SetOpFunc()
+nnoremap <expr> s <SID>SetSlimeOperator()
+xnoremap <expr> s <SID>SetSlimeOperator()
 nmap ss s_
+
+" <q-args> escapes quotes etc.
+command! -nargs=* Slime call Slime(<q-args>)
