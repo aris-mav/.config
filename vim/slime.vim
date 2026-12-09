@@ -12,7 +12,8 @@ function! s:TargetSelect() abort
 
     if get(b:, 'slime_target', '') ==# ''
         if s:term ==# 'tmux'
-            " tmux syntax is "window.pane" (e.g. 1.3); "!" means last active pane
+            " tmux syntax is session:window.pane (e.g. 1.3); 
+            " ! means last active pane
             let b:slime_target = input('Target tmux pane: ', '!')
         elseif s:term ==# 'kitty'
             " any kitty --match expression, e.g. title:repl or id:3
