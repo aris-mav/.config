@@ -2,31 +2,34 @@ bind -n M-Left  if-shell '[ "$(tmux display -p "#{pane_at_left}")"   = "0" ]' {s
 bind -n M-h     if-shell '[ "$(tmux display -p "#{pane_at_left}")"   = "0" ]' {select-pane -L} {}
 bind Left       if-shell '[ "$(tmux display -p "#{pane_at_left}")"   = "0" ]' {select-pane -L} {}
 bind h          if-shell '[ "$(tmux display -p "#{pane_at_left}")"   = "0" ]' {select-pane -L} {}
-
-bind -n M-Right if-shell '[ "$(tmux display -p "#{pane_at_right}")"  = "0" ]' {select-pane -R} {}
-bind -n M-l     if-shell '[ "$(tmux display -p "#{pane_at_right}")"  = "0" ]' {select-pane -R} {}
-bind Right      if-shell '[ "$(tmux display -p "#{pane_at_right}")"  = "0" ]' {select-pane -R} {}
-bind l          if-shell '[ "$(tmux display -p "#{pane_at_right}")"  = "0" ]' {select-pane -R} {}
-
-bind -n M-Up    if-shell '[ "$(tmux display -p "#{pane_at_top}")"    = "0" ]' {select-pane -U} {previous-window}
-bind -n M-k     if-shell '[ "$(tmux display -p "#{pane_at_top}")"    = "0" ]' {select-pane -U} {previous-window}
-bind Up         if-shell '[ "$(tmux display -p "#{pane_at_top}")"    = "0" ]' {select-pane -U} {previous-window}
-bind k          if-shell '[ "$(tmux display -p "#{pane_at_top}")"    = "0" ]' {select-pane -U} {previous-window}
+bind -n M-H     swap-pane -U
+bind H          swap-pane -U
 
 bind -n M-Down  if-shell '[ "$(tmux display -p "#{pane_at_bottom}")" = "0" ]' {select-pane -D} {next-window}
 bind -n M-j     if-shell '[ "$(tmux display -p "#{pane_at_bottom}")" = "0" ]' {select-pane -D} {next-window}
 bind Down       if-shell '[ "$(tmux display -p "#{pane_at_bottom}")" = "0" ]' {select-pane -D} {next-window}
 bind j          if-shell '[ "$(tmux display -p "#{pane_at_bottom}")" = "0" ]' {select-pane -D} {next-window}
+bind -n M-J     swap-pane -D
+bind J          swap-pane -D
 
-bind -n M-- run-shell "tmux resize-pane -x $((#{pane_width}-1))"
-bind -n M-= run-shell "tmux resize-pane -x $((#{pane_width}+1))"
-bind -n M-_ run-shell "tmux resize-pane -y $((#{pane_height}-1))"
-bind -n M-+ run-shell "tmux resize-pane -y $((#{pane_height}+1))"
+bind -n M-Up    if-shell '[ "$(tmux display -p "#{pane_at_top}")"    = "0" ]' {select-pane -U} {previous-window}
+bind -n M-k     if-shell '[ "$(tmux display -p "#{pane_at_top}")"    = "0" ]' {select-pane -U} {previous-window}
+bind Up         if-shell '[ "$(tmux display -p "#{pane_at_top}")"    = "0" ]' {select-pane -U} {previous-window}
+bind k          if-shell '[ "$(tmux display -p "#{pane_at_top}")"    = "0" ]' {select-pane -U} {previous-window}
+bind -n M-K     swap-pane -U
+bind K          swap-pane -U
 
-bind-key -n M-H swap-pane -U
-bind-key -n M-J swap-pane -D
-bind-key -n M-K swap-pane -U
-bind-key -n M-L swap-pane -D
+bind -n M-Right if-shell '[ "$(tmux display -p "#{pane_at_right}")"  = "0" ]' {select-pane -R} {}
+bind -n M-l     if-shell '[ "$(tmux display -p "#{pane_at_right}")"  = "0" ]' {select-pane -R} {}
+bind Right      if-shell '[ "$(tmux display -p "#{pane_at_right}")"  = "0" ]' {select-pane -R} {}
+bind l          if-shell '[ "$(tmux display -p "#{pane_at_right}")"  = "0" ]' {select-pane -R} {}
+bind -n M-L     swap-pane -D
+bind L          swap-pane -D
+
+bind -n M-- run-shell 'tmux resize-pane -x $((#{pane_width}-1))'
+bind -n M-= run-shell 'tmux resize-pane -x $((#{pane_width}+1))'
+bind -n M-_ run-shell 'tmux resize-pane -y $((#{pane_height}-1))'
+bind -n M-+ run-shell 'tmux resize-pane -y $((#{pane_height}+1))'
 
 # Alt+number to switch to corresponding window
 bind -n M-1 select-window -t :1
