@@ -15,9 +15,9 @@ l.STYLE_SELECTION = "back:white,fore:black,keep_attribute"
 l.STYLE_STATUS = "dim,fore:8"
 l.STYLE_STATUS_FOCUSED = "dim,bold"
 l.STYLE_INFO = "bold"
-l.STYLE_WHITESPACE = ""
-l.STYLE_SEPARATOR = ""
-l.STYLE_EOF = ""
+l.STYLE_WHITESPACE = "dim,fore:8"
+l.STYLE_SEPARATOR = "dim,fore:8"
+l.STYLE_EOF = "dim,fore:8"
 
 -- syntax styles
 l.STYLE_ATTRIBUTE = "fore:green"
