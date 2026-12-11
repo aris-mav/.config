@@ -5,5 +5,7 @@ vis.events.subscribe(vis.events.INIT, function()
 end)
 
 require("options")
-require("slime")
-require("fmt")
+
+require("plugins.slime")
+require("plugins.fmt")
+require("plugins.gotofile")
