@@ -4,10 +4,10 @@ vis:operator_new("gf", function(file, range, _)
 
     local p = io.popen(
         "find '"
-        .. parent
-        .. "' -type f -path '*"
-        .. name
-        .. "*' -not -path '*/.git/*'"
+            .. parent
+            .. "' -type f -path '*"
+            .. name
+            .. "*' -not -path '*/.git/*'"
     )
     if p then
         local paths = {}
@@ -19,15 +19,15 @@ vis:operator_new("gf", function(file, range, _)
         if #paths == 0 or #paths > 4 then
             vis:info(
                 #paths
-                .. " files matching '"
-                .. name
-                .. "' in '"
-                .. parent
-                .. "'"
+                    .. " files matching '"
+                    .. name
+                    .. "' in '"
+                    .. parent
+                    .. "'"
             )
         else
             for _, path in ipairs(paths) do
-                vis:command("open " .. path)
+                vis:command("Open " .. path)
             end
         end
     else

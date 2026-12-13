@@ -6,6 +6,7 @@ end)
 
 require("options")
 
+require("plugins.open")
 require("plugins.slime")
 require("plugins.fmt")
 require("plugins.gotofile")
