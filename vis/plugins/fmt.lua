@@ -3,11 +3,7 @@ local set_formatter = function(value, toggle, _)
     return true
 end
 
-vis:option_register(
-    "formatter",
-    "string",
-    set_formatter
-)
+vis:option_register("formatter", "string", set_formatter)
 
 vis:operator_new("=", function(file, range, pos)
     local status, out, err = vis:pipe(file, range, vis.formatter)
