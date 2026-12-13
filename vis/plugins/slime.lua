@@ -4,7 +4,7 @@ local function shellescape(s)
     return "'" .. (s:gsub("'", "'\\''")) .. "'"
 end
 
-vis.events.subscribe(vis.events.WIN_OPEN, function(win)
+vis.events.subscribe(vis.events.WIN_OPEN, function(_)
     if os.getenv("KITTY_WINDOW_ID") then
         slimecmd = function(text)
             local target = "title:repl"
@@ -17,7 +17,7 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
             os.execute("kitten @ send-key --match " .. target .. " enter")
         end
     else
-        slimecmd = function(string)
+        slimecmd = function(_)
             vis:info("slimecmd has not been set")
         end
     end
