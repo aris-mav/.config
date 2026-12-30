@@ -1,0 +1,4 @@
+OPTIONS=symset:DECgraphics
+OPTIONS=color
+OPTIONS=!tutorial
+OPTIONS=altmeta
