@@ -1,4 +1,8 @@
-OPTIONS=symset:DECgraphics
+OPTIONS=symset:curses
+OPTIONS=altmeta
 OPTIONS=color
 OPTIONS=!tutorial
-OPTIONS=altmeta
+OPTIONS=!autopickup
+OPTIONS=hitpointbar
+OPTIONS=showexp
+OPTIONS=time

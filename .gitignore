@@ -1,6 +1,6 @@
 /*
-
 !.gitignore
+
 !alacritty/
 !arisweep/
 !bash/
@@ -20,6 +20,7 @@
 !mdcat/
 !mpd/
 !mpv/
+!nethack/
 !niri/
 !nixos/
 !nvim/
